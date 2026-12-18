@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/cdk.out
+**/.env*
+.git
+.venv
+.tmp
+docs
+fixtures
+cdk-outputs.json
+**/test

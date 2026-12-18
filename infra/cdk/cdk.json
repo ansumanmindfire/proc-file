@@ -1,0 +1,11 @@
+{
+  "app": "node dist/index.js",
+  "context": {
+    "owner": "Ansuman",
+    "localOrigin": "http://localhost:5173",
+    "localVisibilitySeconds": 30,
+    "visibilitySeconds": 300,
+    "maxUploadBytes": 10485760,
+    "@aws-cdk/aws-lambda:useCdkManagedLogGroup": true
+  }
+}

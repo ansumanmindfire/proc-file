@@ -1,0 +1,70 @@
+name: fileproc
+services:
+  aws:
+    image: floci/floci:2.7.0
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    stop_grace_period: 1m
+    environment:
+      # Floci's TLS certificate covers *.localhost.floci.io for CDK's virtual-hosted S3 cleanup.
+      FLOCI_HOSTNAME: localhost.floci.io
+      FLOCI_DEFAULT_REGION: ap-south-1
+      # CDK bootstrap starts an internal registry. Release its Compose network on shutdown.
+      FLOCI_SERVICES_ECR_KEEP_RUNNING_ON_SHUTDOWN: "false"
+      # CDK's S3 cleanup provider sends CloudFormation callbacks over HTTPS.
+      FLOCI_TLS_ENABLED: "true"
+    networks:
+      default:
+        aliases: [localhost.floci.io]
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      AWS_ENDPOINT_URL: http://aws:4566
+      S3_PUBLIC_ENDPOINT: http://localhost:4566
+    depends_on:
+      aws:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  worker:
+    build:
+      context: ../..
+      dockerfile: apps/worker/Dockerfile
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      AWS_ENDPOINT_URL: http://aws:4566
+    depends_on:
+      aws:
+        condition: service_healthy
+    stop_grace_period: 1m
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_PROXY_TARGET: http://api:3000
+      VITE_MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
+    ports:
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/src/main.tsx').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      api:
+        condition: service_healthy

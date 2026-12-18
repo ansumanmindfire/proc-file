@@ -1,0 +1,14 @@
+node_modules/
+dist/
+cdk.out/
+cdk.context.json
+cdk-outputs.json
+.env*
+!.env.example
+.venv/
+fixtures/
+*.tsbuildinfo
+coverage/
+*.log
+.playwright/
+.tmp/

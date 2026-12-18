@@ -1,0 +1,10 @@
+{
+  "name": "@fileproc/cdk",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "aws-cdk-lib": "^2.232.1",
+    "constructs": "^10.4.4"
+  },
+  "devDependencies": {}
+}

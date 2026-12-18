@@ -1,0 +1,26 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/shared"
+    },
+    {
+      "path": "apps/api"
+    },
+    {
+      "path": "apps/worker"
+    },
+    {
+      "path": "functions/validate"
+    },
+    {
+      "path": "infra/cdk"
+    },
+    {
+      "path": "apps/web"
+    },
+    {
+      "path": "scripts"
+    }
+  ]
+}

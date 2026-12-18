@@ -1,0 +1,13 @@
+{
+  "name": "@fileproc/validate",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@fileproc/shared": "0.1.0",
+    "@aws-sdk/client-s3": "^3.950.0",
+    "@aws-sdk/client-sqs": "^3.950.0",
+    "@aws-sdk/lib-dynamodb": "^3.950.0",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {}
+}
